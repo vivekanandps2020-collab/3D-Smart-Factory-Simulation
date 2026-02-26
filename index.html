@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Automation Line Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="ui-overlay">
+        <header>
+            <h1>Smart Factory Simulation</h1>
+            <p class="subtitle">Automated Sorting & Inspection Line</p>
+        </header>
+
+        <div class="status-panel">
+            <div class="status-row">
+                <span class="label">System State:</span>
+                <span id="state-display" class="value state-idle">IDLE</span>
+            </div>
+            <div class="status-row">
+                <span class="label">Timer:</span>
+                <span id="timer-display" class="value">0.0s</span>
+            </div>
+            <div class="status-row">
+                <span class="label">Part Type:</span>
+                <span id="part-type-display" class="value">-</span>
+            </div>
+            <div class="status-row">
+                <span class="label">NOK Bin:</span>
+                <span id="nok-count-display" class="value">0 / 5</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="btn-start" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" class="icon">
+                    <path d="M8 5V19L19 12L8 5Z" fill="currentColor" />
+                </svg>
+                START LINE
+            </button>
+            <button id="btn-reset" class="btn btn-danger" disabled>
+                <svg viewBox="0 0 24 24" fill="none" class="icon">
+                    <path
+                        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.5161 2.92873 16.8152 4.44498 18.599L6 17M12 22C10.7028 22 9.46328 21.7523 8.32422 21.3094M12 22V17"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                MANUAL RESET
+            </button>
+            <button id="btn-fault" class="btn btn-warning">
+                START MISSING PART
+            </button>
+        </div>
+
+        <div class="legend">
+            <h3>Process Flow</h3>
+            <ol>
+                <li>Conveyor &amp; Scanning</li>
+                <li>Shape Detour &amp; Rotation</li>
+                <li>Robot to Control Station</li>
+                <li>2-Second Quality Pause</li>
+                <li>Hub Lift Goes Up</li>
+                <li>Robot to Hub Lift</li>
+                <li>Lift Checks &amp; Lowers</li>
+            </ol>
+        </div>
+    </div>
+
+    <div id="alarm-overlay" class="hidden">
+        <div class="alarm-box">
+            <h2>🚨 SYSTEM FAULT 🚨</h2>
+            <p id="alarm-reason">Watchdog Timeout / Missing Part</p>
+            <button id="btn-alarm-reset" class="btn btn-danger">ACKNOWLEDGE & RESET</button>
+        </div>
+    </div>
+
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
